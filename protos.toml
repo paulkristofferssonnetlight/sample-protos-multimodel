@@ -1,0 +1,40 @@
+schema_version = 1
+
+# Shared build steps run once during the image build for any picked model.
+# Empty here — the wrappers only use the stdlib.
+
+[[model]]
+name = "doubler"
+description = "Returns 2 * input.value."
+language = "python"
+license = "MIT"
+
+  [model.wrapper]
+  path = "models/doubler/wrapper.py"
+
+  [model.wrapper.input_schema]
+  type = "object"
+  required = ["value"]
+  properties = { value = { type = "number" } }
+
+  [model.wrapper.output_schema]
+  type = "object"
+  properties = { result = { type = "number" } }
+
+[[model]]
+name = "tripler"
+description = "Returns 3 * input.value."
+language = "python"
+license = "MIT"
+
+  [model.wrapper]
+  path = "models/tripler/wrapper.py"
+
+  [model.wrapper.input_schema]
+  type = "object"
+  required = ["value"]
+  properties = { value = { type = "number" } }
+
+  [model.wrapper.output_schema]
+  type = "object"
+  properties = { result = { type = "number" } }
